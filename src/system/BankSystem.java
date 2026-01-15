@@ -65,8 +65,7 @@ public class BankSystem {
         BankAccount from = findAccount(fromAcc);
         BankAccount to = findAccount(toAcc);
         if (from != null && to != null) {
-            if (from.withdraw(amount)) {
-                to.deposit(amount);
+            if (from.transfer(to, amount)) {
                 System.out.println("Transferred " + amount + " from " + fromAcc + " to " + toAcc);
             }
         }

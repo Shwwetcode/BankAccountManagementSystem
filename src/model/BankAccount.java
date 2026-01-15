@@ -31,5 +31,13 @@ public abstract class BankAccount {
         }
     }
 
+    public boolean transfer(BankAccount toAccount, double amount) {
+        if (this.withdraw(amount)) {
+            toAccount.deposit(amount);
+            return true;
+        }
+        return false;
+    }
+
     public abstract boolean withdraw(double amount);
 }
